@@ -1,0 +1,165 @@
+/* ===== FUENTE ===== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+/* ===== BASE ===== */
+body {
+font-family: 'Nunito', sans-serif; /* fuente principal */
+font-size: 10px; /* tamaño base del texto */
+margin: 0 auto; /* centra el contenido */
+max-width: 800px; /* ancho máximo */
+padding: 32px 24px; /* espacio interior */
+background-color: #ffffff; /* fondo blanco */
+color: #2d2d2d; /* color del texto */
+}
+h1 {
+font-size: 2.2em; /* tamaño grande */
+color: #2d2d2d; /* texto oscuro */
+margin-bottom: 6px; /* espacio debajo */
+}
+h2 {
+font-size: 1.1em; /* tamaño del subtitulo */
+font-weight: 900; /* muy negrita */
+color: #2d2d2d; /* texto oscuro */
+margin: 32px 0 6px; /* espacio arriba y abajo */
+border-bottom: 2px solid #eee; /* linea gris suave debajo */
+padding-bottom: 4px; /* espacio entre texto y linea */
+}
+p {
+color: #666; /* gris suave */
+/* margin-bottom: 1px; */ /* espacio debajo */
+line-height: 1.6; /* altura de linea para leer bien */
+}
+.intro {
+color: #444; /* un poco mas oscuro que el resto */
+margin-bottom: 28px; /* mas espacio debajo */
+font-size: 1.05em; /* ligeramente mas grande */
+}
+/* ===== COMPONENTES ===== */
+.caja {
+display: inline-block; /* se ajusta al contenido */
+padding: 14px 28px; /* espacio interior */
+border-radius: 10px; /* esquinas redondeadas */
+font-weight: 700; /* texto en negrita */
+font-size: 0.95em; /* tamaño del texto */
+color: #ffffff; /* texto en blanco */
+margin-bottom: 12px; /* espacio debajo */
+text-transform: uppercase; /* convierte a mayusculas */
+letter-spacing: 1px; /* separa las letras */
+}
+.escenario {
+background-color: #f4f4f4; /* fondo gris claro */
+border-radius: 10px; /* esquinas redondeadas */
+padding: 16px; /* espacio interior */
+margin-bottom: 12px; /* espacio debajo */
+overflow: hidden; /* oculta lo que sale del contenedor */
+}
+.fila-delay,
+.fila-iter {
+display: flex; /* coloca las cajas en fila */
+gap: 12px; /* espacio entre cajas */
+flex-wrap: wrap; /* bajan si no caben */
+margin-bottom: 8px; /* espacio debajo */
+}
+/* ===== KEYFRAMES ===== */
+@keyframes mover {
+from { transform: translateX(0); } /* posicion original */
+to { transform: translateX(200px); } /* se mueve 200px a la derecha */
+}
+@keyframes colores {
+0% { background-color: #ff6b6b; } /* rojo */
+25% { background-color: #ffd93d; } /* amarillo */
+50% { background-color: #6bcb77; } /* verde */
+75% { background-color: #4d96ff; } /* azul */
+100% { background-color: #ff6b6b; } /* vuelve al rojo */
+}
+@keyframes rotar {
+from { transform: rotate(0deg); } /* sin rotacion */
+to { transform: rotate(360deg); } /* vuelta completa */
+}
+@keyframes pulso {
+0% { transform: scale(1); } /* tamaño normal */
+50% { transform: scale(1.2); } /* crece un 20% */
+100% { transform: scale(1); } /* vuelve al tamaño normal */
+}
+@keyframes fadein {
+from { opacity: 0; transform: translateY(10px); } /* invisible y ligeramente abajo */
+to { opacity: 1; transform: translateY(0); } /* visible en posicion normal */
+}
+@keyframes rebote {
+0% { transform: translateY(0); } /* posicion inicial */
+50% { transform: translateY(-20px); } /* sube 20px */
+100% { transform: translateY(0); } /* vuelve a su posicion */
+}
+/* ===== ANIMACIONES APLICADAS ===== */
+.demo-mover {
+background-color: #4d96ff; /* fondo azul */
+animation-name: mover; /* usa el keyframe mover */
+animation-duration: 1.5s; /* dura 1.5 segundos */
+animation-timing-function: ease-in-out; /* suave al inicio y al final */
+animation-iteration-count: infinite; /* se repite infinitamente */
+animation-direction: alternate; /* va y viene */
+}
+.demo-colores {
+background-color: #ff6b6b; /* color inicial */
+animation-name: colores; /* usa el keyframe colores */
+animation-duration: 3s; /* dura 3 segundos */
+animation-timing-function: linear; /* velocidad constante */
+animation-iteration-count: infinite; /* se repite infinitamente */
+}
+.demo-rotar {
+background-color: #c77dff; /* fondo morado */
+animation-name: rotar; /* usa el keyframe rotar */
+animation-duration: 2s; /* una vuelta cada 2 segundos */
+animation-timing-function: linear; /* velocidad constante */
+animation-iteration-count: infinite; /* gira sin parar */
+}
+.demo-pulso {
+background-color: #ff6b6b; /* fondo rojo */
+animation-name: pulso; /* usa el keyframe pulso */
+animation-duration: 0.8s; /* pulso rapido */
+animation-timing-function: ease-in-out; /* suave al crecer y achicar */
+animation-iteration-count: infinite; /* late sin parar */
+}
+.demo-fadein {
+background-color: #6bcb77; /* fondo verde */
+animation-name: fadein; /* usa el keyframe fadein */
+animation-duration: 1.5s; /* tarda 1.5s en aparecer */
+animation-timing-function: ease-out; /* empieza rapido y termina suave */
+animation-iteration-count: 1; /* solo se ejecuta una vez */
+animation-fill-mode: both; /* mantiene el estado inicial y final */
+}
+/* ===== DELAY ===== */
+.caja-delay {
+background-color: #4d96ff; /* fondo azul */
+animation-name: rebote; /* usa el keyframe rebote */
+animation-duration: 0.6s; /* duracion del rebote */
+animation-timing-function: ease; /* suave */
+animation-iteration-count: infinite; /* repite infinitamente */
+}
+.d1 { animation-delay: 0s; } /* empieza de inmediato */
+.d2 { animation-delay: 0.3s; } /* espera 0.3 segundos */
+.d3 { animation-delay: 0.6s; } /* espera 0.6 segundos */
+.d4 { animation-delay: 0.9s; } /* espera 0.9 segundos */
+/* ===== ITERATION COUNT ===== */
+.demo-iter1 {
+background-color: #ffd93d; /* fondo amarillo */
+color: #2d2d2d; /* texto oscuro sobre amarillo */
+animation-name: rebote; /* usa el keyframe rebote */
+animation-duration: 0.6s; /* duracion */
+animation-timing-function: ease; /* suave */
+animation-iteration-count: 1; /* solo 1 vez y para */
+}
+.demo-iter3 {
+background-color: #ff9de2; /* fondo rosa */
+color: #2d2d2d; /* texto oscuro */
+animation-name: rebote; /* usa el keyframe rebote */
+animation-duration: 0.6s; /* duracion */
+animation-timing-function: ease; /* suave */
+animation-iteration-count: 3; /* 3 veces y para */
+}
+.demo-iter-inf {
+background-color: #6bcb77; /* fondo verde */
+animation-name: rebote; /* usa el keyframe rebote */
+animation-duration: 0.6s; /* duracion */
+animation-timing-function: ease; /* suave */
+animation-iteration-count: infinite; /* nunca para */
+}
